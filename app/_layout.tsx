@@ -27,29 +27,22 @@ export default function RootLayout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Handle auth-based navigation
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || !segments[0]) return;
 
     const inAuthGroup = segments[0] === '(auth)';
     const inDoctorGroup = segments[0] === '(doctor)';
     const inPatientGroup = segments[0] === '(patient)';
 
-    if (!user && !inAuthGroup) {
-      // Not logged in and not on auth screen - redirect to login
-      router.replace('/(auth)/login');
-    } else if (user && inAuthGroup) {
-      // Logged in but on auth screen - redirect based on role
+    if (user && inAuthGroup) {
       if (user.role === 'doctor') {
         router.replace('/(doctor)/patients');
       } else {
         router.replace('/(patient)/home');
       }
     } else if (user && user.role === 'doctor' && !inDoctorGroup) {
-      // Doctor trying to access patient screens
       router.replace('/(doctor)/patients');
     } else if (user && user.role === 'patient' && !inPatientGroup) {
-      // Patient trying to access doctor screens
       router.replace('/(patient)/home');
     }
   }, [user, segments, isLoading, router]);

@@ -32,6 +32,7 @@ export default function PatientsScreen() {
 
   const handleLogout = async () => {
     await logoutUseCase();
+    router.replace('/(auth)/login');
   };
 
   const renderPatientItem = ({ item }: { item: Patient }) => {

@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { format } from 'date-fns';
+import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/src/data/stores/useAuthStore';
 import {
   getDoctorByIdUseCase,
@@ -18,6 +19,7 @@ import type { Doctor, Session, Patient } from '@/src/domain/models';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function PatientHomeScreen() {
+  const router = useRouter();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
 
@@ -40,6 +42,7 @@ export default function PatientHomeScreen() {
 
   const handleLogout = async () => {
     await logoutUseCase();
+    router.replace('/(auth)/login');
   };
 
   const renderSessionItem = (session: Session) => {
