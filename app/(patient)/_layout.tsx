@@ -2,7 +2,24 @@ import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
-import { Tabs } from 'expo-router';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Tabs, useRouter } from 'expo-router';
+import { TouchableOpacity } from 'react-native';
+
+function SettingsHeaderButton() {
+  const router = useRouter();
+  const colorScheme = useColorScheme();
+
+  return (
+    <TouchableOpacity
+      onPress={() => router.push('/(patient)/settings')}
+      style={{ marginRight: 16 }}
+      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+    >
+      <MaterialIcons name="settings" color={Colors[colorScheme ?? 'light'].tint} size={24} />
+    </TouchableOpacity>
+  );
+}
 
 export default function PatientLayout() {
   const colorScheme = useColorScheme();
@@ -20,13 +37,14 @@ export default function PatientLayout() {
         options={{
           title: 'My Sessions',
           tabBarIcon: ({ color }) => <IconSymbol name="calendar" color={color} />,
+          headerRight: () => <SettingsHeaderButton />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          title: 'Settings',
-          tabBarIcon: ({ color }) => <IconSymbol name="gearshape" color={color} />,
+          href: null,
+          headerShown: true,
         }}
       />
     </Tabs>

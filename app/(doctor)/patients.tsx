@@ -1,7 +1,7 @@
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useAuthStore } from '@/src/data/stores/useAuthStore';
 import type { Doctor, Patient } from '@/src/domain/models';
-import { getDoctorPatientsUseCase, logoutUseCase } from '@/src/domain/usecases';
+import { getDoctorPatientsUseCase } from '@/src/domain/usecases';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
@@ -29,11 +29,6 @@ export default function PatientsScreen() {
     }
     setIsLoading(false);
   }, [user]);
-
-  const handleLogout = async () => {
-    await logoutUseCase();
-    router.replace('/(auth)/login');
-  };
 
   const renderPatientItem = ({ item }: { item: Patient }) => {
     const age = item.dateOfBirth
@@ -107,9 +102,6 @@ export default function PatientsScreen() {
             {patients.length} {patients.length === 1 ? 'patient' : 'patients'} assigned
           </Text>
         </View>
-        <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
-          <Text style={styles.logoutText}>Logout</Text>
-        </TouchableOpacity>
       </View>
 
       <FlatList

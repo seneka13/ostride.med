@@ -253,22 +253,6 @@ export default function PatientDetailsScreen() {
           </Text>
 
           <TouchableOpacity
-            style={[styles.button, styles.primaryButton, isScheduling && styles.buttonDisabled]}
-            onPress={() => handleScheduleSession(false)}
-            disabled={isScheduling}
-          >
-            {isScheduling ? (
-              <ActivityIndicator color="#fff" />
-            ) : (
-              <Text style={styles.buttonText}>Schedule for Next Available Slot</Text>
-            )}
-          </TouchableOpacity>
-
-          <View style={styles.divider}>
-            <Text style={[styles.dividerText, isDark && styles.dividerTextDark]}>OR</Text>
-          </View>
-
-          <TouchableOpacity
             style={[styles.button, styles.secondaryButton, isDark && styles.secondaryButtonDark]}
             onPress={() => {
               setShowDatePicker(true);
@@ -318,7 +302,35 @@ export default function PatientDetailsScreen() {
             />
           )}
 
-          {showTimePicker && (
+          {Platform.OS === 'ios' && showTimePicker && (
+            <View style={[styles.pickerContainer, isDark && styles.pickerContainerDark]}>
+              <DateTimePicker
+                value={selectedDate}
+                mode="time"
+                display="spinner"
+                onChange={onTimeChange}
+                themeVariant={isDark ? 'dark' : 'light'}
+              />
+              <View style={[styles.pickerButtons, isDark && styles.pickerButtonsDark]}>
+                <TouchableOpacity
+                  style={[styles.pickerButton, isDark && styles.pickerButtonDark]}
+                  onPress={() => setShowTimePicker(false)}
+                >
+                  <Text style={[styles.pickerButtonText, isDark && styles.pickerButtonTextDark]}>
+                    Cancel
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.pickerButton, styles.pickerButtonPrimary, isDark && styles.pickerButtonPrimaryDark]}
+                  onPress={() => setShowTimePicker(false)}
+                >
+                  <Text style={styles.pickerButtonTextPrimary}>Done</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          )}
+
+          {Platform.OS === 'android' && showTimePicker && (
             <DateTimePicker
               value={selectedDate}
               mode="time"
