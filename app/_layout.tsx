@@ -14,18 +14,17 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const router = useRouter();
   const segments = useSegments();
-  const { user, isLoading } = useAuthStore();
+  const { user, isLoading, initializeAuth } = useAuthStore();
   const { setPatients, setDoctors } = usePatientStore();
   const { setSessions } = useSessionStore();
 
-  // Initialize mock data on mount
   useEffect(() => {
+    initializeAuth();
     const mockData = initializeMockData();
     setPatients(mockData.patients);
     setDoctors(mockData.doctors);
     setSessions(mockData.sessions);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [initializeAuth, setPatients, setDoctors, setSessions]);
 
   useEffect(() => {
     if (isLoading || !segments[0]) return;
