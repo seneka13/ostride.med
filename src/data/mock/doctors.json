@@ -1,0 +1,32 @@
+[
+  {
+    "id": "doctor-1",
+    "name": "Dr. Sarah Johnson",
+    "email": "doctor@test.com",
+    "specialty": "Cardiology",
+    "phone": "+1 (555) 123-4567",
+    "patientIds": ["patient-1", "patient-2", "patient-3"],
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  },
+  {
+    "id": "doctor-2",
+    "name": "Dr. Michael Chen",
+    "email": "michael.chen@clinic.com",
+    "specialty": "General Practice",
+    "phone": "+1 (555) 234-5678",
+    "patientIds": ["patient-4", "patient-5"],
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  },
+  {
+    "id": "doctor-3",
+    "name": "Dr. Emily Martinez",
+    "email": "emily.martinez@clinic.com",
+    "specialty": "Pediatrics",
+    "phone": "+1 (555) 345-6789",
+    "patientIds": ["patient-6", "patient-7"],
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  }
+]

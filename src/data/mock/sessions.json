@@ -1,0 +1,73 @@
+[
+  {
+    "id": "session-1",
+    "patientId": "patient-1",
+    "doctorId": "doctor-1",
+    "dateTime": "2026-01-19T09:00:00.000Z",
+    "duration": 30,
+    "location": "Office A - Room 101",
+    "status": "scheduled",
+    "notes": "Regular checkup",
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  },
+  {
+    "id": "session-2",
+    "patientId": "patient-2",
+    "doctorId": "doctor-1",
+    "dateTime": "2026-01-19T10:30:00.000Z",
+    "duration": 45,
+    "location": "Office A - Room 101",
+    "status": "scheduled",
+    "notes": "Diabetes follow-up",
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  },
+  {
+    "id": "session-3",
+    "patientId": "patient-3",
+    "doctorId": "doctor-1",
+    "dateTime": "2026-01-20T14:00:00.000Z",
+    "duration": 30,
+    "location": "Office A - Room 101",
+    "status": "scheduled",
+    "notes": "Annual physical",
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  },
+  {
+    "id": "session-4",
+    "patientId": "patient-4",
+    "doctorId": "doctor-2",
+    "dateTime": "2026-01-21T11:00:00.000Z",
+    "duration": 30,
+    "location": "Clinic B - Room 205",
+    "status": "scheduled",
+    "notes": "Asthma review",
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  },
+  {
+    "id": "session-5",
+    "patientId": "patient-5",
+    "doctorId": "doctor-2",
+    "dateTime": "2026-01-22T15:30:00.000Z",
+    "duration": 30,
+    "location": "Clinic B - Room 205",
+    "status": "scheduled",
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  },
+  {
+    "id": "session-6",
+    "patientId": "patient-6",
+    "doctorId": "doctor-3",
+    "dateTime": "2026-01-23T10:00:00.000Z",
+    "duration": 30,
+    "location": "Pediatric Center - Room 3",
+    "status": "scheduled",
+    "notes": "Vaccination",
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "updatedAt": "2026-01-18T10:00:00.000Z"
+  }
+]

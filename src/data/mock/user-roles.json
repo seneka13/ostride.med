@@ -1,0 +1,42 @@
+{
+  "doctor@test.com": {
+    "role": "doctor",
+    "profileId": "doctor-1"
+  },
+  "michael.chen@clinic.com": {
+    "role": "doctor",
+    "profileId": "doctor-2"
+  },
+  "emily.martinez@clinic.com": {
+    "role": "doctor",
+    "profileId": "doctor-3"
+  },
+  "patient@test.com": {
+    "role": "patient",
+    "profileId": "patient-1"
+  },
+  "emma.wilson@email.com": {
+    "role": "patient",
+    "profileId": "patient-2"
+  },
+  "robert.davis@email.com": {
+    "role": "patient",
+    "profileId": "patient-3"
+  },
+  "maria.garcia@email.com": {
+    "role": "patient",
+    "profileId": "patient-4"
+  },
+  "james.brown@email.com": {
+    "role": "patient",
+    "profileId": "patient-5"
+  },
+  "sophia.lee@email.com": {
+    "role": "patient",
+    "profileId": "patient-6"
+  },
+  "oliver.taylor@email.com": {
+    "role": "patient",
+    "profileId": "patient-7"
+  }
+}
