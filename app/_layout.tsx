@@ -10,10 +10,6 @@ import { useAuthStore } from '@/src/data/stores/useAuthStore';
 import { usePatientStore } from '@/src/data/stores/usePatientStore';
 import { useSessionStore } from '@/src/data/stores/useSessionStore';
 
-export const unstable_settings = {
-  initialRouteName: '(auth)',
-};
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const router = useRouter();
@@ -61,6 +57,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="(doctor)" />
         <Stack.Screen name="(patient)" />
