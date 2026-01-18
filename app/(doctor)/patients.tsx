@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   welcomeTextDark: {
-    color: '#fff',
+    color: '#000',
   },
   subtitle: {
     fontSize: 14,

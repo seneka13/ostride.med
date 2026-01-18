@@ -30,9 +30,17 @@ export default function DoctorLayout() {
         }}
       />
       <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Settings',
+          tabBarIcon: ({ color }) => <IconSymbol name="gearshape" color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="patient-details/[id]"
         options={{
-          href: null, // Hide from tab bar
+          href: null,
+          headerShown: true,
         }}
       />
     </Tabs>
