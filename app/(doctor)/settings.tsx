@@ -1,5 +1,6 @@
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useAuthStore } from '@/src/data/stores/useAuthStore';
+import { useThemeStore } from '@/src/data/stores/useThemeStore';
 import type { Doctor } from '@/src/domain/models';
 import { logoutUseCase } from '@/src/domain/usecases';
 import { useRouter } from 'expo-router';
@@ -7,6 +8,7 @@ import { useEffect, useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TouchableOpacity,
   View,
@@ -18,6 +20,7 @@ export default function DoctorSettingsScreen() {
   const isDark = colorScheme === 'dark';
 
   const { user } = useAuthStore();
+  const { themeMode, setThemeMode } = useThemeStore();
   const [doctor, setDoctor] = useState<Doctor | undefined>();
 
   useEffect(() => {
@@ -29,6 +32,10 @@ export default function DoctorSettingsScreen() {
   const handleLogout = async () => {
     await logoutUseCase();
     router.replace('/(auth)/login');
+  };
+
+  const toggleTheme = (value: boolean) => {
+    setThemeMode(value ? 'dark' : 'light');
   };
 
   if (!doctor) {
@@ -54,6 +61,27 @@ export default function DoctorSettingsScreen() {
             )}
             <Text style={[styles.role, isDark && styles.roleDark]}>{doctor.specialty}</Text>
           </View>
+        </View>
+      </View>
+
+      <View style={[styles.section, isDark && styles.sectionDark]}>
+        <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>Appearance</Text>
+
+        <View style={[styles.settingRow, isDark && styles.settingRowDark]}>
+          <View style={styles.settingContent}>
+            <Text style={[styles.settingLabel, isDark && styles.settingLabelDark]}>
+              Dark Mode
+            </Text>
+            <Text style={[styles.settingDescription, isDark && styles.settingDescriptionDark]}>
+              Toggle dark theme
+            </Text>
+          </View>
+          <Switch
+            value={themeMode === 'dark'}
+            onValueChange={toggleTheme}
+            trackColor={{ false: '#767577', true: '#007AFF' }}
+            thumbColor={themeMode === 'dark' ? '#fff' : '#f4f3f4'}
+          />
         </View>
       </View>
 
@@ -157,6 +185,36 @@ const styles = StyleSheet.create({
   },
   roleDark: {
     color: '#0A84FF',
+  },
+  settingRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  settingRowDark: {
+    borderBottomColor: '#333',
+  },
+  settingContent: {
+    flex: 1,
+  },
+  settingLabel: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#000',
+    marginBottom: 4,
+  },
+  settingLabelDark: {
+    color: '#fff',
+  },
+  settingDescription: {
+    fontSize: 14,
+    color: '#666',
+  },
+  settingDescriptionDark: {
+    color: '#999',
   },
   logoutButton: {
     backgroundColor: '#ff3b30',
