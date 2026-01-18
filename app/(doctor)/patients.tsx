@@ -1,3 +1,4 @@
+import { WelcomeHeader } from '@/components/welcome-header';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useAuthStore } from '@/src/data/stores/useAuthStore';
 import type { Doctor, Patient } from '@/src/domain/models';
@@ -93,16 +94,10 @@ export default function PatientsScreen() {
 
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
-      <View style={styles.header}>
-        <View>
-          <Text style={[styles.welcomeText, isDark && styles.welcomeTextDark]}>
-            Welcome, Dr. {(user?.profile as Doctor)?.name.split(' ')[1] || 'Doctor'}
-          </Text>
-          <Text style={[styles.subtitle, isDark && styles.subtitleDark]}>
-            {patients.length} {patients.length === 1 ? 'patient' : 'patients'} assigned
-          </Text>
-        </View>
-      </View>
+      <WelcomeHeader
+        userName={`Dr. ${(user?.profile as Doctor)?.name.split(' ')[1] || 'Doctor'}`}
+        subtitle={`${patients.length} ${patients.length === 1 ? 'patient' : 'patients'} assigned`}
+      />
 
       <FlatList
         data={patients}
@@ -126,39 +121,6 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  welcomeText: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#000',
-  },
-  welcomeTextDark: {
-    color: '#000',
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 4,
-  },
-  subtitleDark: {
-    color: '#999',
-  },
-  logoutButton: {
-    padding: 8,
-  },
-  logoutText: {
-    color: '#007AFF',
-    fontSize: 14,
-    fontWeight: '600',
   },
   listContent: {
     padding: 16,

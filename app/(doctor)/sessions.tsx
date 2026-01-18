@@ -1,3 +1,4 @@
+import { ScreenHeader } from '@/components/screen-header';
 import { useState, useEffect } from 'react';
 import {
   View,
@@ -84,14 +85,10 @@ export default function SessionsScreen() {
 
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
-      <View style={[styles.header, isDark && styles.headerDark]}>
-        <Text style={[styles.headerTitle, isDark && styles.headerTitleDark]}>
-          Upcoming Sessions
-        </Text>
-        <Text style={[styles.headerSubtitle, isDark && styles.headerSubtitleDark]}>
-          {sessions.length} {sessions.length === 1 ? 'session' : 'sessions'} scheduled
-        </Text>
-      </View>
+      <ScreenHeader
+        title="Upcoming Sessions"
+        subtitle={`${sessions.length} ${sessions.length === 1 ? 'session' : 'sessions'} scheduled`}
+      />
 
       <FlatList
         data={sessions}
@@ -115,32 +112,6 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  header: {
-    padding: 16,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  headerDark: {
-    backgroundColor: '#1a1a1a',
-    borderBottomColor: '#333',
-  },
-  headerTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#000',
-  },
-  headerTitleDark: {
-    color: '#fff',
-  },
-  headerSubtitle: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 4,
-  },
-  headerSubtitleDark: {
-    color: '#999',
   },
   listContent: {
     padding: 16,

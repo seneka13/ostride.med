@@ -302,35 +302,7 @@ export default function PatientDetailsScreen() {
             />
           )}
 
-          {Platform.OS === 'ios' && showTimePicker && (
-            <View style={[styles.pickerContainer, isDark && styles.pickerContainerDark]}>
-              <DateTimePicker
-                value={selectedDate}
-                mode="time"
-                display="spinner"
-                onChange={onTimeChange}
-                themeVariant={isDark ? 'dark' : 'light'}
-              />
-              <View style={[styles.pickerButtons, isDark && styles.pickerButtonsDark]}>
-                <TouchableOpacity
-                  style={[styles.pickerButton, isDark && styles.pickerButtonDark]}
-                  onPress={() => setShowTimePicker(false)}
-                >
-                  <Text style={[styles.pickerButtonText, isDark && styles.pickerButtonTextDark]}>
-                    Cancel
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[styles.pickerButton, styles.pickerButtonPrimary, isDark && styles.pickerButtonPrimaryDark]}
-                  onPress={() => setShowTimePicker(false)}
-                >
-                  <Text style={styles.pickerButtonTextPrimary}>Done</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
-
-          {Platform.OS === 'android' && showTimePicker && (
+          {showTimePicker && (
             <DateTimePicker
               value={selectedDate}
               mode="time"

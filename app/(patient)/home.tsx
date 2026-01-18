@@ -1,25 +1,22 @@
-import { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  ActivityIndicator,
-  TouchableOpacity,
-} from 'react-native';
-import { format } from 'date-fns';
-import { useRouter } from 'expo-router';
+import { WelcomeHeader } from '@/components/welcome-header';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useAuthStore } from '@/src/data/stores/useAuthStore';
+import type { Doctor, Patient, Session } from '@/src/domain/models';
 import {
   getDoctorByIdUseCase,
   getPatientSessionsUseCase,
-  logoutUseCase,
 } from '@/src/domain/usecases';
-import type { Doctor, Session, Patient } from '@/src/domain/models';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { format } from 'date-fns';
+import { useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 export default function PatientHomeScreen() {
-  const router = useRouter();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
 
@@ -39,11 +36,6 @@ export default function PatientHomeScreen() {
     }
     setIsLoading(false);
   }, [user]);
-
-  const handleLogout = async () => {
-    await logoutUseCase();
-    router.replace('/(auth)/login');
-  };
 
   const renderSessionItem = (session: Session) => {
     const sessionDate = new Date(session.dateTime);
@@ -90,19 +82,10 @@ export default function PatientHomeScreen() {
 
   return (
     <ScrollView style={[styles.container, isDark && styles.containerDark]}>
-      <View style={[styles.header, isDark && styles.headerDark]}>
-        <View>
-          <Text style={[styles.welcomeText, isDark && styles.welcomeTextDark]}>
-            Hello, {(user?.profile as Patient)?.name.split(' ')[0] || 'Patient'}
-          </Text>
-          <Text style={[styles.subtitle, isDark && styles.subtitleDark]}>
-            Welcome to your health dashboard
-          </Text>
-        </View>
-        <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
-          <Text style={styles.logoutText}>Logout</Text>
-        </TouchableOpacity>
-      </View>
+      <WelcomeHeader
+        userName={(user?.profile as Patient)?.name || 'Patient'}
+        subtitle="Welcome to your health dashboard"
+      />
 
       {doctor && (
         <View style={[styles.doctorCard, isDark && styles.doctorCardDark]}>
@@ -169,43 +152,6 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  headerDark: {
-    backgroundColor: '#1a1a1a',
-    borderBottomColor: '#333',
-  },
-  welcomeText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#000',
-  },
-  welcomeTextDark: {
-    color: '#fff',
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 4,
-  },
-  subtitleDark: {
-    color: '#999',
-  },
-  logoutButton: {
-    padding: 8,
-  },
-  logoutText: {
-    color: '#007AFF',
-    fontSize: 14,
-    fontWeight: '600',
   },
   doctorCard: {
     backgroundColor: '#fff',

@@ -5,3 +5,4 @@ export const storage = createMMKV({
 });
 
 export const AUTH_STORAGE_KEY = 'auth_user';
+export const SESSIONS_STORAGE_KEY = 'sessions';

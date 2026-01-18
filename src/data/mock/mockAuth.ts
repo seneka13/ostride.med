@@ -91,16 +91,6 @@ export const getTestCredentials = () => {
       password: 'password',
     },
     {
-      label: 'Doctor (Dr. Michael Chen)',
-      email: 'michael.chen@clinic.com',
-      password: 'password',
-    },
-    {
-      label: 'Doctor (Dr. Emily Martinez)',
-      email: 'emily.martinez@clinic.com',
-      password: 'password',
-    },
-    {
       label: 'Patient (Emma Wilson)',
       email: 'emma.wilson@email.com',
       password: 'password',
@@ -108,16 +98,6 @@ export const getTestCredentials = () => {
     {
       label: 'Patient (Robert Davis)',
       email: 'robert.davis@email.com',
-      password: 'password',
-    },
-    {
-      label: 'Patient (Maria Garcia)',
-      email: 'maria.garcia@email.com',
-      password: 'password',
-    },
-    {
-      label: 'Patient (James Brown)',
-      email: 'james.brown@email.com',
       password: 'password',
     },
   ];

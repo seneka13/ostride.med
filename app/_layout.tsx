@@ -16,15 +16,15 @@ export default function RootLayout() {
   const segments = useSegments();
   const { user, isLoading, initializeAuth } = useAuthStore();
   const { setPatients, setDoctors } = usePatientStore();
-  const { setSessions } = useSessionStore();
+  const { initializeSessions } = useSessionStore();
 
   useEffect(() => {
     initializeAuth();
     const mockData = initializeMockData();
     setPatients(mockData.patients);
     setDoctors(mockData.doctors);
-    setSessions(mockData.sessions);
-  }, [initializeAuth, setPatients, setDoctors, setSessions]);
+    initializeSessions(mockData.sessions);
+  }, [initializeAuth, setPatients, setDoctors, initializeSessions]);
 
   useEffect(() => {
     if (isLoading || !segments[0]) return;
