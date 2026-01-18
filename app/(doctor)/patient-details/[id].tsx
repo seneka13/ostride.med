@@ -8,7 +8,7 @@ import {
 } from '@/src/domain/usecases';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { format } from 'date-fns';
-import { useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -148,164 +148,188 @@ export default function PatientDetailsScreen() {
 
   if (isLoading) {
     return (
-      <View style={[styles.container, styles.centered, isDark && styles.containerDark]}>
-        <ActivityIndicator size="large" color="#007AFF" />
-      </View>
+      <>
+        <Stack.Screen options={{ title: 'Patient Details' }} />
+        <View style={[styles.container, styles.centered, isDark && styles.containerDark]}>
+          <ActivityIndicator size="large" color="#007AFF" />
+        </View>
+      </>
     );
   }
 
   if (!patient) {
     return (
-      <View style={[styles.container, styles.centered, isDark && styles.containerDark]}>
-        <Text style={[styles.errorText, isDark && styles.errorTextDark]}>Patient not found</Text>
-      </View>
+      <>
+        <Stack.Screen options={{ title: 'Patient Details' }} />
+        <View style={[styles.container, styles.centered, isDark && styles.containerDark]}>
+          <Text style={[styles.errorText, isDark && styles.errorTextDark]}>Patient not found</Text>
+        </View>
+      </>
     );
   }
 
   return (
-    <ScrollView style={[styles.container, isDark && styles.containerDark]}>
-      <View style={[styles.patientCard, isDark && styles.patientCardDark]}>
-        <View style={[styles.avatar, isDark && styles.avatarDark]}>
-          <Text style={[styles.avatarText, isDark && styles.avatarTextDark]}>
-            {patient.name.charAt(0)}
+    <>
+      <Stack.Screen
+        options={{
+          title: patient.name,
+          headerBackTitle: 'Patients',
+        }}
+      />
+      <ScrollView style={[styles.container, isDark && styles.containerDark]}>
+        <View style={[styles.patientCard, isDark && styles.patientCardDark]}>
+          <View style={[styles.avatar, isDark && styles.avatarDark]}>
+            <Text style={[styles.avatarText, isDark && styles.avatarTextDark]}>
+              {patient.name.charAt(0)}
+            </Text>
+          </View>
+          <Text style={[styles.patientName, isDark && styles.patientNameDark]}>
+            {patient.name}
           </Text>
-        </View>
-        <Text style={[styles.patientName, isDark && styles.patientNameDark]}>
-          {patient.name}
-        </Text>
-        <Text style={[styles.patientDetail, isDark && styles.patientDetailDark]}>
-          {patient.email}
-        </Text>
-        {patient.phone && (
           <Text style={[styles.patientDetail, isDark && styles.patientDetailDark]}>
-            {patient.phone}
+            {patient.email}
           </Text>
-        )}
-      </View>
-
-      {patient.medicalHistory && (
-        <View style={[styles.section, isDark && styles.sectionDark]}>
-          <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>
-            Medical History
-          </Text>
-          {patient.medicalHistory.conditions && patient.medicalHistory.conditions.length > 0 && (
-            <View style={styles.historyItem}>
-              <Text style={[styles.historyLabel, isDark && styles.historyLabelDark]}>
-                Conditions:
-              </Text>
-              <Text style={[styles.historyText, isDark && styles.historyTextDark]}>
-                {patient.medicalHistory.conditions.join(', ')}
-              </Text>
-            </View>
-          )}
-          {patient.medicalHistory.allergies && patient.medicalHistory.allergies.length > 0 && (
-            <View style={styles.historyItem}>
-              <Text style={[styles.historyLabel, isDark && styles.historyLabelDark]}>
-                Allergies:
-              </Text>
-              <Text style={[styles.historyText, isDark && styles.historyTextDark]}>
-                {patient.medicalHistory.allergies.join(', ')}
-              </Text>
-            </View>
-          )}
-          {patient.medicalHistory.medications && patient.medicalHistory.medications.length > 0 && (
-            <View style={styles.historyItem}>
-              <Text style={[styles.historyLabel, isDark && styles.historyLabelDark]}>
-                Medications:
-              </Text>
-              <Text style={[styles.historyText, isDark && styles.historyTextDark]}>
-                {patient.medicalHistory.medications.join(', ')}
-              </Text>
-            </View>
+          {patient.phone && (
+            <Text style={[styles.patientDetail, isDark && styles.patientDetailDark]}>
+              {patient.phone}
+            </Text>
           )}
         </View>
-      )}
 
-      <View style={[styles.section, isDark && styles.sectionDark]}>
-        <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>
-          Upcoming Sessions ({sessions.length})
-        </Text>
-        {sessions.length > 0 ? (
-          sessions.map((session) => renderSessionItem(session))
-        ) : (
-          <Text style={[styles.emptyText, isDark && styles.emptyTextDark]}>
-            No upcoming sessions
-          </Text>
-        )}
-      </View>
-
-      <View style={[styles.section, isDark && styles.sectionDark]}>
-        <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>
-          Schedule New Session
-        </Text>
-
-        <TouchableOpacity
-          style={[styles.button, styles.primaryButton, isScheduling && styles.buttonDisabled]}
-          onPress={() => handleScheduleSession(false)}
-          disabled={isScheduling}
-        >
-          {isScheduling ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.buttonText}>Schedule for Next Available Slot</Text>
-          )}
-        </TouchableOpacity>
-
-        <View style={styles.divider}>
-          <Text style={[styles.dividerText, isDark && styles.dividerTextDark]}>OR</Text>
-        </View>
-
-        <TouchableOpacity
-          style={[styles.button, styles.secondaryButton, isDark && styles.secondaryButtonDark]}
-          onPress={() => setShowDatePicker(true)}
-        >
-          <Text style={[styles.secondaryButtonText, isDark && styles.secondaryButtonTextDark]}>
-            Choose Custom Date & Time
-          </Text>
-        </TouchableOpacity>
-
-        {customDateTime && (
-          <View style={styles.customDateContainer}>
-            <Text style={[styles.customDateLabel, isDark && styles.customDateLabelDark]}>
-              Selected:
+        {patient.medicalHistory && (
+          <View style={[styles.section, isDark && styles.sectionDark]}>
+            <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>
+              Medical History
             </Text>
-            <Text style={[styles.customDateText, isDark && styles.customDateTextDark]}>
-              {format(customDateTime, 'EEEE, MMMM d, yyyy at HH:mm')}
-            </Text>
-            <TouchableOpacity
-              style={[styles.button, styles.primaryButton, isScheduling && styles.buttonDisabled]}
-              onPress={() => handleScheduleSession(true)}
-              disabled={isScheduling}
-            >
-              {isScheduling ? (
-                <ActivityIndicator color="#fff" />
-              ) : (
-                <Text style={styles.buttonText}>Schedule at This Time</Text>
-              )}
-            </TouchableOpacity>
+            {patient.medicalHistory.conditions && patient.medicalHistory.conditions.length > 0 && (
+              <View style={styles.historyItem}>
+                <Text style={[styles.historyLabel, isDark && styles.historyLabelDark]}>
+                  Conditions:
+                </Text>
+                <Text style={[styles.historyText, isDark && styles.historyTextDark]}>
+                  {patient.medicalHistory.conditions.join(', ')}
+                </Text>
+              </View>
+            )}
+            {patient.medicalHistory.allergies && patient.medicalHistory.allergies.length > 0 && (
+              <View style={styles.historyItem}>
+                <Text style={[styles.historyLabel, isDark && styles.historyLabelDark]}>
+                  Allergies:
+                </Text>
+                <Text style={[styles.historyText, isDark && styles.historyTextDark]}>
+                  {patient.medicalHistory.allergies.join(', ')}
+                </Text>
+              </View>
+            )}
+            {patient.medicalHistory.medications && patient.medicalHistory.medications.length > 0 && (
+              <View style={styles.historyItem}>
+                <Text style={[styles.historyLabel, isDark && styles.historyLabelDark]}>
+                  Medications:
+                </Text>
+                <Text style={[styles.historyText, isDark && styles.historyTextDark]}>
+                  {patient.medicalHistory.medications.join(', ')}
+                </Text>
+              </View>
+            )}
           </View>
         )}
 
-        {showDatePicker && (
-          <DateTimePicker
-            value={selectedDate}
-            mode="date"
-            display="default"
-            minimumDate={new Date()}
-            onChange={onDateChange}
-          />
-        )}
+        <View style={[styles.section, isDark && styles.sectionDark]}>
+          <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>
+            Upcoming Sessions ({sessions.length})
+          </Text>
+          {sessions.length > 0 ? (
+            sessions.map((session) => renderSessionItem(session))
+          ) : (
+            <Text style={[styles.emptyText, isDark && styles.emptyTextDark]}>
+              No upcoming sessions
+            </Text>
+          )}
+        </View>
 
-        {showTimePicker && (
-          <DateTimePicker
-            value={selectedDate}
-            mode="time"
-            display="default"
-            onChange={onTimeChange}
-          />
-        )}
-      </View>
-    </ScrollView>
+        <View style={[styles.section, isDark && styles.sectionDark]}>
+          <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>
+            Schedule New Session
+          </Text>
+
+          <TouchableOpacity
+            style={[styles.button, styles.primaryButton, isScheduling && styles.buttonDisabled]}
+            onPress={() => handleScheduleSession(false)}
+            disabled={isScheduling}
+          >
+            {isScheduling ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Schedule for Next Available Slot</Text>
+            )}
+          </TouchableOpacity>
+
+          <View style={styles.divider}>
+            <Text style={[styles.dividerText, isDark && styles.dividerTextDark]}>OR</Text>
+          </View>
+
+          <TouchableOpacity
+            style={[styles.button, styles.secondaryButton, isDark && styles.secondaryButtonDark]}
+            onPress={() => {
+              setShowDatePicker(true);
+              if (Platform.OS === 'android') {
+                setShowTimePicker(false);
+              }
+            }}
+          >
+            <Text style={[styles.secondaryButtonText, isDark && styles.secondaryButtonTextDark]}>
+              Choose Custom Date & Time
+            </Text>
+          </TouchableOpacity>
+
+          {customDateTime && (
+            <View style={[styles.customDateContainer, isDark && styles.customDateContainerDark]}>
+              <Text style={[styles.customDateLabel, isDark && styles.customDateLabelDark]}>
+                Selected:
+              </Text>
+              <Text style={[styles.customDateText, isDark && styles.customDateTextDark]}>
+                {format(customDateTime, 'EEEE, MMMM d, yyyy')}
+              </Text>
+              <Text style={[styles.customTimeText, isDark && styles.customTimeTextDark]}>
+                {format(customDateTime, 'h:mm a')}
+              </Text>
+              <TouchableOpacity
+                style={[styles.button, styles.primaryButton, isScheduling && styles.buttonDisabled]}
+                onPress={() => handleScheduleSession(true)}
+                disabled={isScheduling}
+              >
+                {isScheduling ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <Text style={styles.buttonText}>Schedule at This Time</Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          )}
+
+          {showDatePicker && (
+            <DateTimePicker
+              value={selectedDate}
+              mode="date"
+              display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+              minimumDate={new Date()}
+              onChange={onDateChange}
+              themeVariant={isDark ? 'dark' : 'light'}
+            />
+          )}
+
+          {showTimePicker && (
+            <DateTimePicker
+              value={selectedDate}
+              mode="time"
+              display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+              onChange={onTimeChange}
+              themeVariant={isDark ? 'dark' : 'light'}
+            />
+          )}
+        </View>
+      </ScrollView>
+    </>
   );
 }
 
@@ -483,7 +507,7 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     backgroundColor: '#f5f5f5',
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: '#007AFF',
   },
   secondaryButtonDark: {
@@ -511,11 +535,13 @@ const styles = StyleSheet.create({
     marginVertical: 16,
   },
   dividerText: {
-    fontSize: 12,
+    fontSize: 13,
+    fontWeight: '600',
     color: '#999',
+    letterSpacing: 1,
   },
   dividerTextDark: {
-    color: '#666',
+    color: '#999',
   },
   customDateContainer: {
     marginTop: 16,
@@ -523,22 +549,35 @@ const styles = StyleSheet.create({
     backgroundColor: '#f9f9f9',
     borderRadius: 8,
   },
+  customDateContainerDark: {
+    backgroundColor: '#2a2a2a',
+  },
   customDateLabel: {
     fontSize: 14,
+    fontWeight: '500',
     color: '#666',
-    marginBottom: 4,
+    marginBottom: 8,
   },
   customDateLabelDark: {
-    color: '#999',
+    color: '#ccc',
   },
   customDateText: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 12,
+    marginBottom: 4,
   },
   customDateTextDark: {
     color: '#fff',
+  },
+  customTimeText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#007AFF',
+    marginBottom: 16,
+  },
+  customTimeTextDark: {
+    color: '#0A84FF',
   },
   errorText: {
     fontSize: 16,
