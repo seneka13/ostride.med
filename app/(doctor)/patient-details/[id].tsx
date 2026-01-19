@@ -253,6 +253,22 @@ export default function PatientDetailsScreen() {
           </Text>
 
           <TouchableOpacity
+            style={[styles.button, styles.primaryButton, isScheduling && styles.buttonDisabled]}
+            onPress={() => handleScheduleSession(false)}
+            disabled={isScheduling}
+          >
+            {isScheduling ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Schedule for Next Available Slot</Text>
+            )}
+          </TouchableOpacity>
+
+          <View style={styles.divider}>
+            <Text style={[styles.dividerText, isDark && styles.dividerTextDark]}>OR</Text>
+          </View>
+
+          <TouchableOpacity
             style={[styles.button, styles.secondaryButton, isDark && styles.secondaryButtonDark]}
             onPress={() => {
               setShowDatePicker(true);
