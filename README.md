@@ -30,19 +30,25 @@ A mobile tele-health application built with React Native and Expo, featuring moc
 ## Technology Stack
 
 - **Framework**: Expo (~54.0.31) with React Native (0.81.5)
+- **Dev Client**: Expo Dev Client (Development builds enabled)
 - **Language**: TypeScript (5.9.2)
-- **State Management**: Zustand (in-memory, no persistence)
+- **State Management**: Zustand
+- **Data Persistence**: MMKV (encrypted storage for sessions and auth)
 - **Navigation**: Expo Router (file-based routing)
 - **Date Handling**: date-fns, @react-native-community/datetimepicker
+- **Validation**: Custom validators with descriptive error messages
+- **Error Handling**: Error boundaries and toast notifications
 - **Package Manager**: Yarn
 
 ## Quick Start
+
+### Option 1: Local Development Build (Recommended)
 
 ```bash
 # Install dependencies
 yarn install
 
-# Prebuild for iOS/Android
+# Prebuild native projects
 npx expo prebuild
 
 # Run on iOS
@@ -50,6 +56,28 @@ yarn run ios
 
 # Run on Android
 yarn run android
+
+# Start dev server with Dev Client
+yarn start
+```
+
+### Option 2: Using EAS Build (Cloud Builds)
+
+```bash
+# Install EAS CLI
+npm install -g eas-cli
+
+# Login to Expo
+eas login
+
+# Build development client for iOS
+eas build --profile development --platform ios
+
+# Build development client for Android
+eas build --profile development --platform android
+
+# After installing the dev client, start the dev server
+yarn start
 ```
 
 **That's it!** No backend setup, no database configuration, no external services required.
@@ -230,8 +258,10 @@ Then update `user-roles.json` and add profile to `doctors.json` or `patients.jso
 
 ## Development
 
+### Local Development with Dev Client
+
 ```bash
-# Start dev server
+# Start dev server with Dev Client
 yarn start
 
 # Type check
@@ -246,14 +276,52 @@ npx expo prebuild
 yarn run ios
 ```
 
-## State Management
+### Building Development Clients
 
-**Zustand** stores (in-memory only):
-- `useAuthStore` - Current user and auth state
-- `useSessionStore` - Sessions list and CRUD operations
-- `usePatientStore` - Doctors and patients data
+**Local Build:**
+```bash
+npx expo prebuild
+yarn run ios    # or yarn run android
+```
 
-**Note**: Data resets on app restart. This is intentional - mock data reloads from JSON files every time.
+**Cloud Build (EAS):**
+```bash
+# Development build (for testing)
+eas build --profile development --platform ios
+eas build --profile development --platform android
+
+# Preview build (for internal testing)
+eas build --profile preview --platform ios
+eas build --profile preview --platform android
+
+# Production build
+eas build --profile production --platform ios
+eas build --profile production --platform android
+```
+
+### Why Expo Dev Client?
+
+✅ **Supports custom native modules** (like react-native-mmkv)  
+✅ **Faster development** - No need to rebuild for JS changes  
+✅ **Better debugging** - Full React Native DevTools support  
+✅ **OTA updates** - Update JS without rebuilding  
+✅ **Flexible testing** - Test on real devices easily
+
+## State Management & Persistence
+
+**Zustand** stores with MMKV persistence:
+- `useAuthStore` - Current user and auth state (persisted with encryption)
+- `useSessionStore` - Sessions list and CRUD operations (persisted)
+- `usePatientStore` - Doctors and patients data (persisted)
+- `useThemeStore` - Theme preferences (light/dark mode)
+
+**MMKV Storage** (encrypted):
+- Auth sessions persist across hot reloads
+- New sessions are saved to storage (not JSON files)
+- Patients and doctors data persists
+- All sensitive data is encrypted using expo-secure-store keys
+
+**Initial Data**: Mock data from JSON files loads on first launch, then MMKV takes over for persistence.
 
 ## Migration Path to Production
 
@@ -284,13 +352,19 @@ yarn run ios
 - Check email exists in `user-roles.json`
 - Check console for specific errors
 
-## What's NOT Included (Optional Requirements)
+## Optional Requirements Implemented
 
-Intentionally skipped to focus on mandatory requirements:
-- ❌ Data persistence (MMKV/SQLite)
-- ❌ Push notifications
+✅ **Data Persistence** - MMKV with encryption for all data  
+✅ **Custom DateTime Picker** - Choose exact session time  
+✅ **Dark Mode** - Full dark mode support with theme toggle  
+✅ **Error Handling** - Error boundaries and toast notifications  
+✅ **Data Validation** - Comprehensive input validation
+
+## Optional Requirements Not Included
+
+- ❌ Push notifications (1 hour before session)
 - ❌ Role switching without logout
-- ❌ Search/filtering
+- ❌ Search/filtering in lists
 - ❌ Mock backend panel
 
 These can be added easily due to clean architecture!
