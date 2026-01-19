@@ -2,6 +2,41 @@
 
 A mobile tele-health application built with React Native and Expo, featuring mock authentication and clean architecture. All data is served from local JSON files - no backend or database required.
 
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js (v16 or higher)
+- Yarn or npm
+- Xcode (for iOS) or Android Studio (for Android)
+
+### Installation & Running
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/seneka13/ostride.med.git
+cd ostride.med
+
+# 2. Install dependencies
+yarn install
+
+# 3. Generate native iOS/Android projects
+npx expo prebuild
+
+# 4. Run the app
+yarn run ios        # For iOS
+# or
+yarn run android    # For Android
+```
+
+**That's it!** No backend setup, no database, no API keys needed. 🎉
+
+### Test Credentials
+
+| Email | Password | Role |
+|-------|----------|------|
+| doctor@test.com | password | Doctor |
+| patient@test.com | password | Patient |
+
 ## ✅ Mandatory Requirements Implemented
 
 - **Expo**: Built with Expo (~54.0.31)
@@ -40,56 +75,6 @@ A mobile tele-health application built with React Native and Expo, featuring moc
 - **Error Handling**: Error boundaries and toast notifications
 - **Package Manager**: Yarn
 
-## Quick Start
-
-### Option 1: Local Development Build (Recommended)
-
-```bash
-# Install dependencies
-yarn install
-
-# Prebuild native projects
-npx expo prebuild
-
-# Run on iOS
-yarn run ios
-
-# Run on Android
-yarn run android
-
-# Start dev server with Dev Client
-yarn start
-```
-
-### Option 2: Using EAS Build (Cloud Builds)
-
-```bash
-# Install EAS CLI
-npm install -g eas-cli
-
-# Login to Expo
-eas login
-
-# Build development client for iOS
-eas build --profile development --platform ios
-
-# Build development client for Android
-eas build --profile development --platform android
-
-# After installing the dev client, start the dev server
-yarn start
-```
-
-**That's it!** No backend setup, no database configuration, no external services required.
-
-## Test Credentials
-
-| Email | Password | Role | Profile |
-|-------|----------|------|---------|
-| doctor@test.com | password | Doctor | Dr. Sarah Johnson (Cardiology) |
-| patient@test.com | password | Patient | John Smith |
-
-Additional test accounts available in `src/data/mock/mockAuth.ts`.
 
 ## Architecture
 
