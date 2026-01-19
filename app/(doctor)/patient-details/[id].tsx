@@ -6,13 +6,13 @@ import {
   getPatientSessionsUseCase,
   scheduleSessionUseCase,
 } from '@/src/domain/usecases';
+import { showErrorToast, showSuccessToast } from '@/utils/toast';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { format } from 'date-fns';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Platform,
   ScrollView,
   StyleSheet,
@@ -63,23 +63,19 @@ export default function PatientDetailsScreen() {
         customDateTime: useCustomDate ? customDateTime : undefined,
       });
 
-      Alert.alert(
-        'Session Scheduled',
+      showSuccessToast(
         `Session scheduled for ${format(new Date(session.dateTime), 'EEEE, MMMM d, yyyy at HH:mm')}`,
-        [
-          {
-            text: 'OK',
-            onPress: () => {
-              // Refresh sessions list
-              const updatedSessions = getPatientSessionsUseCase(patient.id);
-              setSessions(updatedSessions);
-              setCustomDateTime(undefined);
-            },
-          },
-        ]
+        'Session Scheduled'
       );
+
+      const updatedSessions = getPatientSessionsUseCase(patient.id);
+      setSessions(updatedSessions);
+      setCustomDateTime(undefined);
     } catch (error) {
-      Alert.alert('Error', error instanceof Error ? error.message : 'Failed to schedule session');
+      showErrorToast(
+        error instanceof Error ? error.message : 'Failed to schedule session',
+        'Scheduling Error'
+      );
     } finally {
       setIsScheduling(false);
     }

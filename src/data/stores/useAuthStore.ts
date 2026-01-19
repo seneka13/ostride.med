@@ -24,12 +24,13 @@ const loadAuthFromStorage = (): AuthUser | null => {
       };
     }
   } catch (error) {
-    console.error('Failed to load auth from storage:', error);
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error('Failed to load auth from storage:', errorMessage);
   }
   return null;
 };
 
-const saveAuthToStorage = (user: AuthUser | null) => {
+const saveAuthToStorage = (user: AuthUser | null): void => {
   try {
     if (user) {
       storage.set(AUTH_STORAGE_KEY, JSON.stringify(user));
@@ -37,7 +38,9 @@ const saveAuthToStorage = (user: AuthUser | null) => {
       storage.remove(AUTH_STORAGE_KEY);
     }
   } catch (error) {
-    console.error('Failed to save auth to storage:', error);
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error('Failed to save auth to storage:', errorMessage);
+    throw new Error(`Authentication storage error: ${errorMessage}`);
   }
 };
 
