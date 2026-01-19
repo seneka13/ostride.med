@@ -22,11 +22,6 @@ const hasConflict = (sessions: Session[], doctorId: string, dateTime: Date): boo
   );
 };
 
-/**
- * Finds the next available time slot for a doctor
- * Starts from tomorrow at the same time and checks subsequent days
- * @throws Error if no slot found within 365 days
- */
 const findNextAvailableSlot = (
   sessions: Session[],
   doctorId: string,
@@ -47,11 +42,6 @@ const findNextAvailableSlot = (
   return candidateDate;
 };
 
-/**
- * Schedules a new session for a patient with a doctor
- * Validates all inputs and checks for scheduling conflicts
- * @throws Error if validation fails or scheduling conflicts exist
- */
 export const scheduleSessionUseCase = async (
   input: {
     patientId: string;
@@ -123,12 +113,4 @@ export const scheduleSessionUseCase = async (
     console.error('Schedule session error:', errorMessage);
     throw new Error(errorMessage);
   }
-};
-
-export const checkSlotAvailability = (
-  doctorId: string,
-  dateTime: Date
-): boolean => {
-  const { sessions } = useSessionStore.getState();
-  return !hasConflict(sessions, doctorId, dateTime);
 };

@@ -1,4 +1,4 @@
-import { Alert, Platform } from 'react-native';
+import { Alert } from 'react-native';
 
 interface ToastOptions {
   title?: string;
@@ -6,10 +6,6 @@ interface ToastOptions {
   type?: 'success' | 'error' | 'info';
 }
 
-/**
- * Shows a toast notification using native Alert
- * Can be replaced with a more sophisticated toast library if needed
- */
 export const showToast = ({ title, message, type = 'info' }: ToastOptions): void => {
   const defaultTitles = {
     success: 'Success',
@@ -26,8 +22,4 @@ export const showSuccessToast = (message: string, title?: string): void => {
 
 export const showErrorToast = (message: string, title?: string): void => {
   showToast({ title, message, type: 'error' });
-};
-
-export const showInfoToast = (message: string, title?: string): void => {
-  showToast({ title, message, type: 'info' });
 };

@@ -33,9 +33,6 @@ export default function LoginScreen() {
 
     try {
       const user = await loginUseCase({ email: email.trim(), password });
-
-      // Navigation will be handled by the root layout based on user role
-      // Just show a success message
       console.log('Login successful:', user.role);
     } catch (error) {
       Alert.alert(

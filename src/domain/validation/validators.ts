@@ -1,4 +1,4 @@
-import { isBefore, isSameMinute, addMinutes } from 'date-fns';
+import { addMinutes, isBefore, isSameMinute } from 'date-fns';
 import type { Session } from '../models';
 
 export interface ValidationResult {
@@ -6,17 +6,6 @@ export interface ValidationResult {
   error?: string;
 }
 
-/**
- * Validates email format
- */
-export const validateEmail = (email: string): boolean => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-};
-
-/**
- * Validates that a session date/time is in the future
- */
 export const validateSessionDateTime = (dateTime: Date): ValidationResult => {
   const now = new Date();
   
@@ -37,13 +26,6 @@ export const validateSessionDateTime = (dateTime: Date): ValidationResult => {
   return { valid: true };
 };
 
-/**
- * Validates that a new session doesn't conflict with existing sessions
- * A conflict exists if:
- * - Same doctor
- * - Same date/time (within the same minute)
- * - Existing session is scheduled (not cancelled/completed)
- */
 export const validateSessionConflict = (
   sessions: Session[],
   doctorId: string,
@@ -66,9 +48,6 @@ export const validateSessionConflict = (
   return { valid: true };
 };
 
-/**
- * Validates session duration
- */
 export const validateSessionDuration = (duration: number): ValidationResult => {
   if (duration <= 0) {
     return {
@@ -87,9 +66,6 @@ export const validateSessionDuration = (duration: number): ValidationResult => {
   return { valid: true };
 };
 
-/**
- * Validates patient ID
- */
 export const validatePatientId = (patientId: string): ValidationResult => {
   if (!patientId || patientId.trim().length === 0) {
     return {
@@ -101,9 +77,6 @@ export const validatePatientId = (patientId: string): ValidationResult => {
   return { valid: true };
 };
 
-/**
- * Validates doctor ID
- */
 export const validateDoctorId = (doctorId: string): ValidationResult => {
   if (!doctorId || doctorId.trim().length === 0) {
     return {
