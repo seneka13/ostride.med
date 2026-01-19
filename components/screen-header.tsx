@@ -6,7 +6,7 @@ interface ScreenHeaderProps {
   subtitle?: string;
 }
 
-export function ScreenHeader({ title, subtitle }: ScreenHeaderProps) {
+export const ScreenHeader = ({ title, subtitle }: ScreenHeaderProps) => {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
 
@@ -18,7 +18,7 @@ export function ScreenHeader({ title, subtitle }: ScreenHeaderProps) {
       )}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   header: {

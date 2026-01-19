@@ -6,7 +6,7 @@ interface WelcomeHeaderProps {
   subtitle: string;
 }
 
-export function WelcomeHeader({ userName, subtitle }: WelcomeHeaderProps) {
+export const WelcomeHeader = ({ userName, subtitle }: WelcomeHeaderProps) => {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
 
@@ -20,7 +20,7 @@ export function WelcomeHeader({ userName, subtitle }: WelcomeHeaderProps) {
       </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   header: {
