@@ -1,5 +1,5 @@
 import { addDays, isSameMinute, setHours, setMinutes } from 'date-fns';
-import { useSessionStore } from '../../../data/stores';
+import { SessionRepository } from '../../../data/repositories';
 import type { Session } from '../../models';
 import {
   validateDoctorId,
@@ -8,6 +8,8 @@ import {
   validateSessionDateTime,
   validateSessionDuration,
 } from '../../validation/validators';
+
+const sessionRepository = new SessionRepository();
 
 const generateSessionId = (): string => {
   return `session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
@@ -51,7 +53,7 @@ export const scheduleSessionUseCase = async (
     customDateTime?: Date;
   }
 ): Promise<Session> => {
-  const { sessions, addSession } = useSessionStore.getState();
+  const sessions = await sessionRepository.getAll();
 
   try {
     const patientValidation = validatePatientId(input.patientId);
@@ -105,7 +107,7 @@ export const scheduleSessionUseCase = async (
       updatedAt: now,
     };
 
-    addSession(newSession);
+    await sessionRepository.create(newSession);
 
     return newSession;
   } catch (error) {

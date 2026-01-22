@@ -39,16 +39,19 @@ export default function PatientDetailsScreen() {
   const [customDateTime, setCustomDateTime] = useState<Date | undefined>();
 
   useEffect(() => {
-    if (id) {
-      const patientData = getPatientByIdUseCase(id);
-      setPatient(patientData);
+    const loadData = async () => {
+      if (id) {
+        const patientData = await getPatientByIdUseCase(id);
+        setPatient(patientData);
 
-      if (patientData) {
-        const patientSessions = getPatientSessionsUseCase(id);
-        setSessions(patientSessions);
+        if (patientData) {
+          const patientSessions = await getPatientSessionsUseCase(id);
+          setSessions(patientSessions);
+        }
       }
-    }
-    setIsLoading(false);
+      setIsLoading(false);
+    };
+    loadData();
   }, [id]);
 
   const handleScheduleSession = async (useCustomDate: boolean = false) => {
@@ -68,7 +71,7 @@ export default function PatientDetailsScreen() {
         'Session Scheduled'
       );
 
-      const updatedSessions = getPatientSessionsUseCase(patient.id);
+      const updatedSessions = await getPatientSessionsUseCase(patient.id);
       setSessions(updatedSessions);
       setCustomDateTime(undefined);
     } catch (error) {

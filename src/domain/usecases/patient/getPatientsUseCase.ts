@@ -1,17 +1,17 @@
-import { usePatientStore } from '../../../data/stores';
+import { PatientRepository, DoctorRepository } from '../../../data/repositories';
 import type { Doctor, Patient } from '../../models';
 
-export const getDoctorPatientsUseCase = (doctorId: string): Patient[] => {
-  const { getPatientsByDoctor } = usePatientStore.getState();
-  return getPatientsByDoctor(doctorId);
+const patientRepository = new PatientRepository();
+const doctorRepository = new DoctorRepository();
+
+export const getDoctorPatientsUseCase = async (doctorId: string): Promise<Patient[]> => {
+  return patientRepository.getByDoctorId(doctorId);
 };
 
-export const getPatientByIdUseCase = (patientId: string): Patient | undefined => {
-  const { getPatientById } = usePatientStore.getState();
-  return getPatientById(patientId);
+export const getPatientByIdUseCase = async (patientId: string): Promise<Patient | undefined> => {
+  return patientRepository.getById(patientId);
 };
 
-export const getDoctorByIdUseCase = (doctorId: string): Doctor | undefined => {
-  const { getDoctorById } = usePatientStore.getState();
-  return getDoctorById(doctorId);
+export const getDoctorByIdUseCase = async (doctorId: string): Promise<Doctor | undefined> => {
+  return doctorRepository.getById(doctorId);
 };

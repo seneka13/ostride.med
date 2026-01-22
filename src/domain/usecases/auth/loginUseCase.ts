@@ -1,23 +1,17 @@
 import type { AuthUser, LoginCredentials } from '../../models';
 import { mockLogin } from '../../../data/mock/mockAuth';
-import { useAuthStore } from '../../../data/stores';
+import { AuthRepository } from '../../../data/repositories';
+
+const authRepository = new AuthRepository();
 
 export const loginUseCase = async (credentials: LoginCredentials): Promise<AuthUser> => {
-  const { setLoading, setError, login } = useAuthStore.getState();
-
   try {
-    setLoading(true);
-    setError(null);
-
     const user = await mockLogin(credentials);
-    login(user);
-
+    await authRepository.saveUser(user);
     return user;
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Login failed';
-    setError(errorMessage);
+    console.error('Login error:', errorMessage);
     throw error;
-  } finally {
-    setLoading(false);
   }
 };

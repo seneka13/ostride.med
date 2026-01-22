@@ -1,10 +1,10 @@
-import { useAuthStore } from '../../../data/stores';
+import { AuthRepository } from '../../../data/repositories';
+
+const authRepository = new AuthRepository();
 
 export const logoutUseCase = async (): Promise<void> => {
-  const { logout } = useAuthStore.getState();
-
   try {
-    logout();
+    await authRepository.removeUser();
   } catch (error) {
     console.error('Logout error:', error);
     throw error;

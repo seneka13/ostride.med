@@ -24,11 +24,14 @@ export default function SessionsScreen() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (user && user.role === 'doctor') {
-      const doctorSessions = getDoctorSessionsUseCase(user.id);
-      setSessions(doctorSessions);
-    }
-    setIsLoading(false);
+    const loadData = async () => {
+      if (user && user.role === 'doctor') {
+        const doctorSessions = await getDoctorSessionsUseCase(user.id);
+        setSessions(doctorSessions);
+      }
+      setIsLoading(false);
+    };
+    loadData();
   }, [user]);
 
   const renderSessionItem = ({ item }: { item: Session }) => {

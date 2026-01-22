@@ -1,10 +1,10 @@
-import { useSessionStore } from '../../../data/stores';
+import { SessionRepository } from '../../../data/repositories';
 import type { Session } from '../../models';
 
-export const getPatientSessionsUseCase = (patientId: string): Session[] => {
-  const { getSessionsByPatient } = useSessionStore.getState();
-  
-  const patientSessions = getSessionsByPatient(patientId);
+const sessionRepository = new SessionRepository();
+
+export const getPatientSessionsUseCase = async (patientId: string): Promise<Session[]> => {
+  const patientSessions = await sessionRepository.getByPatientId(patientId);
   const now = new Date();
   
   return patientSessions
@@ -12,10 +12,8 @@ export const getPatientSessionsUseCase = (patientId: string): Session[] => {
     .sort((a, b) => new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime());
 };
 
-export const getDoctorSessionsUseCase = (doctorId: string): Session[] => {
-  const { getSessionsByDoctor } = useSessionStore.getState();
-  
-  const doctorSessions = getSessionsByDoctor(doctorId);
+export const getDoctorSessionsUseCase = async (doctorId: string): Promise<Session[]> => {
+  const doctorSessions = await sessionRepository.getByDoctorId(doctorId);
   const now = new Date();
   
   return doctorSessions

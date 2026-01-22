@@ -6,6 +6,7 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { initializeMockData } from '@/src/data/mock/mockData';
+import { dataInitializationService } from '@/src/domain/services/DataInitializationService';
 import { useAuthStore } from '@/src/data/stores/useAuthStore';
 import { usePatientStore } from '@/src/data/stores/usePatientStore';
 import { useSessionStore } from '@/src/data/stores/useSessionStore';
@@ -14,17 +15,18 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const router = useRouter();
   const segments = useSegments();
-  const { user, isLoading, initializeAuth } = useAuthStore();
-  const { initializePatients, initializeDoctors } = usePatientStore();
-  const { initializeSessions } = useSessionStore();
+  const { user, isLoading, initialize: initializeAuth } = useAuthStore();
+  const { initialize: initializePatients } = usePatientStore();
+  const { initialize: initializeSessions } = useSessionStore();
 
   useEffect(() => {
-    initializeAuth();
-    const mockData = initializeMockData();
-    initializePatients(mockData.patients);
-    initializeDoctors(mockData.doctors);
-    initializeSessions(mockData.sessions);
-  }, [initializeAuth, initializePatients, initializeDoctors, initializeSessions]);
+    const initializeApp = async () => {
+      const mockData = initializeMockData();
+      await dataInitializationService.initialize(mockData);
+      await Promise.all([initializeAuth(), initializePatients(), initializeSessions()]);
+    };
+    initializeApp();
+  }, [initializeAuth, initializePatients, initializeSessions]);
 
   useEffect(() => {
     if (isLoading || !segments[0]) return;

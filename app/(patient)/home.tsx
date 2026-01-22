@@ -26,15 +26,18 @@ export default function PatientHomeScreen() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (user && user.role === 'patient') {
-      const patientProfile = user.profile as Patient;
-      const assignedDoctor = getDoctorByIdUseCase(patientProfile.doctorId);
-      setDoctor(assignedDoctor);
+    const loadData = async () => {
+      if (user && user.role === 'patient') {
+        const patientProfile = user.profile as Patient;
+        const assignedDoctor = await getDoctorByIdUseCase(patientProfile.doctorId);
+        setDoctor(assignedDoctor);
 
-      const patientSessions = getPatientSessionsUseCase(user.id);
-      setSessions(patientSessions);
-    }
-    setIsLoading(false);
+        const patientSessions = await getPatientSessionsUseCase(user.id);
+        setSessions(patientSessions);
+      }
+      setIsLoading(false);
+    };
+    loadData();
   }, [user]);
 
   const renderSessionItem = (session: Session) => {

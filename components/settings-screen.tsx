@@ -19,7 +19,7 @@ export default function SettingsScreen() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
 
-  const { user } = useAuthStore();
+  const { user, setUser } = useAuthStore();
   const { themeMode, setThemeMode } = useThemeStore();
   const [profile, setProfile] = useState<Doctor | Patient | undefined>();
 
@@ -31,6 +31,7 @@ export default function SettingsScreen() {
 
   const handleLogout = async () => {
     await logoutUseCase();
+    setUser(null);
     router.replace('/(auth)/login');
   };
 

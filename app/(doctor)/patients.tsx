@@ -24,11 +24,14 @@ export default function PatientsScreen() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (user && user.role === 'doctor') {
-      const doctorPatients = getDoctorPatientsUseCase(user.id);
-      setPatients(doctorPatients);
-    }
-    setIsLoading(false);
+    const loadData = async () => {
+      if (user && user.role === 'doctor') {
+        const doctorPatients = await getDoctorPatientsUseCase(user.id);
+        setPatients(doctorPatients);
+      }
+      setIsLoading(false);
+    };
+    loadData();
   }, [user]);
 
   const renderPatientItem = ({ item }: { item: Patient }) => {

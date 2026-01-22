@@ -1,5 +1,6 @@
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { getTestCredentials } from '@/src/data/mock/mockAuth';
+import { useAuthStore } from '@/src/data/stores/useAuthStore';
 import { loginUseCase } from '@/src/domain/usecases';
 import { useState } from 'react';
 import {
@@ -18,6 +19,7 @@ import {
 export default function LoginScreen() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
+  const { setUser } = useAuthStore();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,6 +35,7 @@ export default function LoginScreen() {
 
     try {
       const user = await loginUseCase({ email: email.trim(), password });
+      setUser(user);
       console.log('Login successful:', user.role);
     } catch (error) {
       Alert.alert(
